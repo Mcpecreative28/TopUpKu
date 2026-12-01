@@ -10,9 +10,12 @@ export default function OrderForm({ game }: { game: Game }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [res, setRes] = useState<Result | null>(null);
+  const item = game.items.find((i) => i.id === itemId) ?? game.items[0];
+  const valid = /^[0-9A-Za-z_-]{4,24}$/.test(userId);
 
   async function submit(e: React.SyntheticEvent) {
     e.preventDefault();
+    if (!valid) return;
     setBusy(true); setErr(""); setRes(null);
     try {
       const r = await fetch("/api/order", {
@@ -28,24 +31,30 @@ export default function OrderForm({ game }: { game: Game }) {
 
   return (
     <form onSubmit={submit} className="space-y-6">
-      <label className="block text-sm font-semibold uppercase tracking-widest text-white/70">{game.idLabel}
-        <input value={userId} onChange={(e) => setUserId(e.target.value)} required minLength={4} maxLength={24}
-          className="mt-2 w-full rounded-2xl border border-white/20 bg-white/10 px-5 py-4 text-lg text-white placeholder-white/40" placeholder="Contoh: 12345678" />
+      <label className="block text-xs font-bold uppercase tracking-widest text-muted">{game.idLabel}
+        <input value={userId} onChange={(e) => setUserId(e.target.value)} maxLength={24} aria-invalid={userId !== "" && !valid}
+          className="mt-2 w-full border bg-bg px-4 py-3 text-lg text-text" placeholder="Contoh: 12345678" />
+        {userId !== "" && !valid && <span className="mt-1 block normal-case tracking-normal text-danger">4–24 karakter: huruf, angka, _ atau -</span>}
       </label>
-      <fieldset className="space-y-3">
-        <legend className="mb-1 text-sm font-semibold uppercase tracking-widest text-white/70">Nominal</legend>
+      <fieldset className="space-y-2">
+        <legend className="mb-2 text-xs font-bold uppercase tracking-widest text-muted">Nominal</legend>
         {game.items.map((i) => (
-          <label key={i.id} className="flex cursor-pointer items-center justify-between rounded-2xl border border-white/20 bg-white/5 px-5 py-4 transition has-[:checked]:border-cyan-300 has-[:checked]:bg-white/15 has-[:checked]:shadow-[0_0_30px_rgba(34,229,255,.35)]">
-            <span><input type="radio" name="item" className="mr-3 accent-cyan-300" checked={itemId === i.id} onChange={() => setItemId(i.id)} />{i.label}</span>
-            <span className="font-semibold">Rp{i.price.toLocaleString("id-ID")}</span>
+          <label key={i.id} className="flex cursor-pointer items-center justify-between border bg-bg px-4 py-3 has-[:checked]:border-accent has-[:checked]:bg-surface2">
+            <span><input type="radio" name="item" className="mr-3 accent-[var(--accent)]" checked={itemId === i.id} onChange={() => setItemId(i.id)} />
+              {i.label}{i.bonus > 0 && <b className="ml-2 text-xs text-success">+{i.bonus} bonus</b>}</span>
+            <span className="text-right font-semibold">Rp{i.price.toLocaleString("id-ID")}<small className="block text-xs font-normal text-muted">stok {i.stock}</small></span>
           </label>
         ))}
       </fieldset>
-      <button disabled={busy} className="btn-neon w-full rounded-full py-4 font-display text-2xl uppercase tracking-wide disabled:opacity-50">
+      <div className="flex items-end justify-between border-t pt-4">
+        <span className="text-xs font-bold uppercase tracking-widest text-muted">Total</span>
+        <span className="font-display text-4xl">Rp{item.price.toLocaleString("id-ID")}</span>
+      </div>
+      <button disabled={busy || !valid} className="w-full bg-accent py-4 font-display text-2xl uppercase tracking-wide text-onaccent disabled:opacity-40">
         {busy ? "Memproses…" : "Beli sekarang"}
       </button>
-      {err && <p role="alert" className="text-orange-300">{err}</p>}
-      {res && <p className="glass rounded-2xl p-4">{res.invoice} · {res.status} · Rp{res.total.toLocaleString("id-ID")}<br /><span className="text-white/60">{res.note}</span></p>}
+      {err && <p role="alert" className="text-danger">{err}</p>}
+      {res && <p className="border border-accent p-4"><b>{res.invoice}</b> · {res.status} · Rp{res.total.toLocaleString("id-ID")}<br /><span className="text-muted">{res.note}</span></p>}
     </form>
   );
 }
