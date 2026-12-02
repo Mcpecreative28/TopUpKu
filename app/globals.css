@@ -2,39 +2,41 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Neo-brutalism: terang */
+/* Neo-brutalism: terang "Daybreak Arena" */
 :root {
-  --bg: #fff6dc; --surface: #ffffff; --surface-2: #ffe9a8;
-  --text: #000000; --muted: #3f3f3f; --border: #000000;
-  --accent: #ffd60a; --accent-contrast: #000000; --pink: #ff5ca8; --cyan: #3dd9ff;
-  --success: #0a8f3c; --warning: #b45309; --danger: #d90429;
+  --bg: #fff4d6; --surface: #ffffff; --surface-2: #ffe27a;
+  --text: #111111; --muted: #4a4a4a; --border: #111111;
+  --accent: #ec2a7f; --accent-contrast: #111111;
+  --success: #0a7a3d; --warning: #b45309; --danger: #c81e1e;
+  --grid: rgba(17,17,17,.1);
 }
-/* Neo-brutalism: gelap */
+/* gelap "Midnight Arena" */
 .dark {
-  --bg: #121212; --surface: #1e1e1e; --surface-2: #2a2a2a;
-  --text: #ffffff; --muted: #c4c4c4; --border: #ffffff;
-  --accent: #ffd60a; --accent-contrast: #000000; --pink: #ff5ca8; --cyan: #3dd9ff;
-  --success: #4ade80; --warning: #fbbf24; --danger: #ff6b6b;
+  --bg: #17141f; --surface: #221e2d; --surface-2: #2f2a3f;
+  --text: #f6f1e4; --muted: #b9b2c4; --border: #f6f1e4;
+  --accent: #b6ff3b; --accent-contrast: #111111;
+  --success: #4ade80; --warning: #fbbf24; --danger: #ff7a6b;
+  --grid: rgba(246,241,228,.1);
 }
 
-body { background: var(--bg); color: var(--text); transition: background-color .3s, color .3s; overflow-x: hidden; }
+body { background: var(--bg); color: var(--text); transition: background-color .4s, color .4s; overflow-x: hidden; }
 * { border-color: var(--border); }
+
+/* elemen kotak: bayangan keras */
+.border.bg-surface, .border.bg-accent { box-shadow: 6px 6px 0 var(--border); transition: transform .15s, box-shadow .15s; }
+a.border.bg-surface:hover { box-shadow: 10px 10px 0 var(--border); transform: translate(-3px, -3px); }
+button.border:active, button.bg-accent:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--border); }
+
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
-.dots { background-image: radial-gradient(var(--border) 1.4px, transparent 1.4px); background-size: 24px 24px; }
-.hl { background: var(--accent); color: var(--accent-contrast); padding: 0 .18em; box-shadow: 4px 4px 0 var(--border); }
-
-.brut { border: 3px solid var(--border); box-shadow: 5px 5px 0 var(--border); }
-.brut-hover { transition: transform .12s, box-shadow .12s; }
-.brut-hover:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--border); }
-.brut-hover:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--border); }
-.field { width: 100%; border: 3px solid var(--border); background: var(--surface); color: var(--text); padding: .7rem 1rem; font-weight: 600; margin-top: .5rem; }
-.field:focus { outline: none; box-shadow: 5px 5px 0 var(--pink); }
-
-.marquee { display: flex; width: max-content; gap: 3rem; animation: marq 40s linear infinite; }
+.gridbg {
+  background-image: linear-gradient(var(--grid) 2px, transparent 2px), linear-gradient(90deg, var(--grid) 2px, transparent 2px);
+  background-size: 56px 56px;
+}
+.marquee { display: flex; width: max-content; gap: 3rem; animation: marq 45s linear infinite; }
 @keyframes marq { to { transform: translateX(-50%); } }
 
-:focus-visible { outline: 3px dashed var(--pink); outline-offset: 3px; }
+:focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
