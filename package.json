@@ -1,9 +1,11 @@
 {
   "name": "topupku",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
   "dependencies": {
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.45.0",
     "gsap": "^3.12.5",
     "lenis": "^1.1.0",
     "next": "^15.1.0",

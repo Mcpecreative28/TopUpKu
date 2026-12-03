@@ -1,25 +1,25 @@
 # TopUpKu
 
-Website top-up game, arah desain "Dark Esports Editorial". Next.js 15 + TypeScript strict.
+Demo top up game (tugas sekolah). Next.js 15 + TypeScript + Supabase. Semua pembayaran dan harga adalah simulasi.
 
-## Jalankan
+## Setup
 ```bash
 npm install
+cp .env.example .env.local   # isi dua variabel Supabase
 npm run dev
 ```
+1. Buat project di supabase.com.
+2. Buka **SQL Editor**, jalankan isi `supabase/schema.sql`.
+3. Isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` (Project Settings > API). Di Vercel: Settings > Environment Variables, lalu redeploy.
+4. Di Supabase **Authentication > URL Configuration**, set Site URL ke domain Vercel kamu.
+5. Daftar lewat website, lalu jadikan admin dengan query di bagian bawah `schema.sql`.
 
-## Sudah ada (fondasi)
-- Security headers: CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy (`next.config.ts`)
-- `POST /api/order`: validasi Zod, harga dihitung di server dari `lib/catalog.ts`, rate limit sementara, idempotency key, mock payment
-- Lenis + GSAP ticker + ScrollTrigger dalam satu loop, hormati `prefers-reduced-motion`
+## Fitur
+- Daftar/masuk, akun user (riwayat pesanan, voucher terpakai, ganti nama & password)
+- Dashboard admin (statistik, pesanan, pemakaian voucher); peran dicek di server + RLS database
+- Voucher: 1x per akun per kode (unique constraint di database); voucher butuh login
+- Musik latar tenang (Web Audio, tanpa file), default mati
+- Pembayaran: QRIS, e-wallet, VA, minimarket (simulasi)
 
-## Belum ada (roadmap, urut prioritas)
-1. Prisma + PostgreSQL, model Order/OrderEvent/AuditLog, unique idempotencyKey
-2. Auth.js (cookie httpOnly), Argon2id, RBAC, MFA untuk CS/admin/super admin
-3. Payment gateway (Midtrans/Xendit) + verifikasi signature webhook
-4. Rate limiting via Redis, CAPTCHA pada login/checkout
-5. Dashboard user, CS, admin; invoice PDF; refund dengan approval
-6. CSP berbasis nonce, CI (dependency/secret scan, SAST), pentest sebelum go-live
-7. Artwork game resmi (butuh lisensi/izin penerbit), Motion, animasi pinned/horizontal
-
-Catatan: tidak ada sistem yang "100% aman"; ini hardening berlapis, bukan jaminan.
+## Belum ada
+Kelola voucher/produk dari admin, verifikasi email kustom, rate limit berbasis Redis, MFA admin, CSP berbasis nonce. Status pembayaran simulasi bisa diubah user sendiri (khusus demo).

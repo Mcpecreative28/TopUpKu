@@ -1,0 +1,27 @@
+/* Optimasi animasi & latar. Hanya transform/opacity yang dianimasikan (GPU-friendly). */
+body::before {
+  content: ""; position: fixed; inset: -25%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 20% 25%, color-mix(in srgb, #14b8a6 22%, transparent), transparent 70%),
+    radial-gradient(35% 30% at 80% 70%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%);
+  animation: bgdrift 50s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes bgdrift { to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
+
+/* render section di luar layar ditunda */
+main > section { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+a.group, .border.bg-surface { contain: layout paint; }
+
+/* layar sentuh: tanpa efek hover yang menempel */
+@media (hover: none) {
+  a.group:hover, label.border:hover, details.border:hover, button.bg-accent:hover:not(:disabled), a.bg-accent:hover { transform: none; }
+  a.group:hover svg { transform: none; }
+  button.bg-accent::after, a.bg-accent::after { display: none; }
+}
+/* HP: blur lebih ringan */
+@media (max-width: 640px) {
+  .glass-head { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  body::before { animation: none; }
+  main > * { animation-duration: .45s; }
+}
