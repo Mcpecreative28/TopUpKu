@@ -1,19 +1,19 @@
-const pairs = [["#ec2a7f", "#ffd60a"], ["#22d3ee", "#ffffff"], ["#a3e635", "#111111"], ["#fb923c", "#ffe27a"], ["#a78bfa", "#bef264"], ["#ef4444", "#fff4d6"]];
+const cols = ["#7B5CFF", "#FF6B4A", "#2FB36B", "#3B6FE0", "#F2711C", "#B08A3E", "#14B8A6", "#E0457B"];
 const hash = (s: string) => { let n = 0; for (const c of s) n = (n * 31 + c.charCodeAt(0)) >>> 0; return n; };
 
-// Cover orisinal (geometris) pengganti artwork resmi. Deterministik per slug.
+// Cover orisinal: gradien warna + ikon geometris. Deterministik per slug.
 export default function Cover({ slug, ratio = "3/4" }: { slug: string; ratio?: string }) {
   const n = hash(slug);
-  const [a, b] = pairs[n % pairs.length];
+  const c = cols[n % cols.length];
   const v = (n >>> 3) % 3;
-  const s = { stroke: "#111", strokeWidth: 6 };
   return (
-    <div className="relative w-full overflow-hidden" style={{ aspectRatio: ratio, background: b }}>
-      <svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
-        {v === 0 && <circle cx="200" cy="150" r="110" fill={a} {...s} />}
-        {v === 1 && [0, 1, 2, 3].map((i) => <rect key={i} x={-40 + i * 90} y="-20" width="50" height="460" fill={a} transform="skewX(-18)" {...s} />)}
-        {v === 2 && <polygon points="0,400 300,100 300,400" fill={a} {...s} />}
-        <rect x="24" y="24" width="70" height="28" fill="#fff" {...s} />
+    <div className="relative w-full overflow-hidden" style={{ aspectRatio: ratio, background: `linear-gradient(155deg, ${c}, color-mix(in srgb, ${c} 25%, #050b0e))` }}>
+      <svg viewBox="0 0 300 400" preserveAspectRatio="xMaxYMin slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <g fill="#fff" fillOpacity=".2" stroke="#fff" strokeOpacity=".5" strokeWidth="4" strokeLinejoin="round">
+          {v === 0 && <polygon points="210,30 285,105 210,240 135,105" />}
+          {v === 1 && <><circle cx="215" cy="125" r="90" /><circle cx="215" cy="125" r="48" /></>}
+          {v === 2 && <path d="M215 25l78 30v72c0 56-36 96-78 112-42-16-78-56-78-112V55z" />}
+        </g>
       </svg>
     </div>
   );

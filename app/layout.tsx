@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Archivo_Black, Space_Grotesk } from "next/font/google";
+import { Sora } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
 import ThemeToggle from "@/components/ThemeToggle";
 import "./globals.css";
 
-const display = Archivo_Black({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Space_Grotesk({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const sora = Sora({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   title: "TopUpKu — Demo top up game",
@@ -17,26 +16,28 @@ const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+    <html lang="id" suppressHydrationWarning className={sora.variable}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="font-body antialiased">
-        <header className="sticky top-0 z-40 border-b bg-surface">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3">
-            <Link href="/" className="border bg-accent px-3 py-1 font-display text-2xl uppercase tracking-tight text-onaccent">TopUpKu</Link>
-            <nav className="flex items-center gap-5 text-sm font-bold uppercase tracking-wider">
-              <Link href="/#game" className="underline decoration-4 underline-offset-4 hover:text-accent">Game</Link>
-              <Link href="/kredit" className="hidden hover:text-accent sm:block">Kredit</Link>
+        <header className="glass-head sticky top-0 z-40 border-b" style={{ borderRadius: 0 }}>
+          <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between px-4">
+            <Link href="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight" aria-label="TopUpKu, ke beranda">
+              <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="#FFC83D" stroke="#B98A00" strokeWidth="2.5" /><path d="M20 12v16M12 20h16" stroke="#1A1300" strokeWidth="3.5" strokeLinecap="round" /></svg>
+              TopUpKu
+            </Link>
+            <nav className="flex items-center gap-1 text-sm font-medium">
+              <Link href="/#game" className="rounded-xl px-3 py-2 hover:bg-surface">Pilih game</Link>
+              <Link href="/#bantuan" className="hidden rounded-xl px-3 py-2 hover:bg-surface sm:block">Bantuan</Link>
+              <Link href="/kredit" className="hidden rounded-xl px-3 py-2 hover:bg-surface sm:block">Kredit</Link>
               <ThemeToggle />
             </nav>
           </div>
         </header>
         <SmoothScroll>{children}</SmoothScroll>
-        <footer className="mt-24 border-t bg-surface2">
-          <div className="mx-auto max-w-7xl px-5 py-10 text-sm">
-            <p className="font-display text-5xl uppercase">TopUpKu</p>
-            <p className="mt-4 inline-block border bg-accent px-3 py-1 font-bold text-onaccent">Demo untuk tugas sekolah</p>
-            <p className="mt-3 max-w-2xl">Bukan situs resmi game mana pun. Nama game dan merek milik pemiliknya masing-masing. Semua pembayaran, voucher, dan harga hanya simulasi.</p>
-            <Link href="/kredit" className="mt-4 inline-block font-bold underline">Kredit gambar</Link>
+        <footer className="mt-16 border-t text-sm text-muted" style={{ borderRadius: 0 }}>
+          <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-4 py-8">
+            <p><b className="text-text">Demo untuk tugas sekolah.</b> Bukan situs resmi game mana pun; nama game milik pemiliknya. Pembayaran dan harga hanya simulasi.</p>
+            <Link href="/kredit" className="underline">Kredit gambar</Link>
           </div>
         </footer>
       </body>
