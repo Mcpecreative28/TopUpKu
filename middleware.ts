@@ -1,5 +1,7 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+
+type C = { name: string; value: string; options: CookieOptions };
 
 // Menyegarkan sesi dan melindungi /akun dan /admin. Peran admin dicek ulang di halamannya (server).
 export async function middleware(req: NextRequest) {
@@ -9,7 +11,7 @@ export async function middleware(req: NextRequest) {
   const sb = createServerClient(url, key, {
     cookies: {
       getAll: () => req.cookies.getAll(),
-      setAll: (list) => {
+      setAll: (list: C[]) => {
         list.forEach(({ name, value }) => req.cookies.set(name, value));
         res = NextResponse.next({ request: req });
         list.forEach(({ name, value, options }) => res.cookies.set(name, value, options));
