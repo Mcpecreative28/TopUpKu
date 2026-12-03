@@ -5,9 +5,13 @@ import SmoothScroll from "@/components/SmoothScroll";
 import ThemeToggle from "@/components/ThemeToggle";
 import Ambient from "@/components/Ambient";
 import AuthNav from "@/components/AuthNav";
+import Announce from "@/components/Announce";
+import Backdrop from "@/components/Backdrop";
+import Fx from "@/components/Fx";
 import "./globals.css";
 import "./perf.css";
 import "./store.css";
+import "./arcade.css";
 
 const sora = Sora({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
@@ -16,13 +20,18 @@ export const metadata: Metadata = {
   description: "Demo tugas sekolah: top up game dengan harga akhir terlihat sebelum bayar. Pembayaran hanya simulasi.",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}})()`;
+// Tema gelap (lobi arcade) adalah default; pilihan pengguna tersimpan. Skrip jalan sebelum paint agar tanpa kilatan.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":true;document.documentElement.classList.toggle("dark",d)}catch(e){document.documentElement.classList.add("dark")}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" suppressHydrationWarning className={sora.variable}>
+    <html lang="id" suppressHydrationWarning className={`${sora.variable} dark`}>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="font-body antialiased">
+        <a href="#game" className="sr">Lewati ke daftar game</a>
+        <Backdrop />
+        <Fx />
+        <Announce />
         <header className="glass-head sticky top-0 z-40 border-b" style={{ borderRadius: 0 }}>
           <div className="mx-auto flex min-h-16 max-w-[1120px] items-center justify-between gap-2 px-4">
             <Link href="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight" aria-label="TopUpKu, ke beranda">

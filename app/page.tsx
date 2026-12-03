@@ -1,18 +1,24 @@
 import Storefront from "@/components/Storefront";
+import { games } from "@/lib/catalog";
+import { methods, vouchers } from "@/lib/payments";
 
 const faq = [
   ["Kalau salah memasukkan ID, bagaimana?", "Periksa format ID sebelum membayar. Ini situs demo, jadi tidak ada pengiriman item sungguhan."],
-  ["Apakah perlu memberikan password akun?", "Tidak. Hanya ID pemain, dan server atau tag kalau gamenya memintanya. Jangan pernah membagikan password ke siapa pun."],
+  ["Apakah perlu memberikan password akun game?", "Tidak. Hanya ID pemain, dan server atau tag kalau gamenya memintanya. Jangan pernah membagikan password ke siapa pun."],
   ["Kode promo apa yang bisa dicoba?", "HEMAT10, PELAJAR, GAMERBARU, dan BEBASADMIN. Promo butuh akun, dan tiap kode hanya bisa dipakai 1x per akun."],
   ["Kenapa ada game berlabel Segera?", "Data akun dan nominalnya belum diverifikasi, jadi belum bisa dipesan."],
   ["Apakah ini situs resmi?", "Bukan. Ini demo tugas sekolah. Nama game milik publisher masing-masing, dan semua pembayaran hanya simulasi."],
 ];
+const stats: [number, string][] = [[games.length, "game di katalog"], [games.filter((g) => g.ready).length, "siap dipesan"], [methods.length, "metode bayar (simulasi)"], [vouchers.length, "kode promo"]];
 const K = { stroke: "#0B1820", strokeWidth: 3 };
 
 export default function Home() {
   return (
     <main>
       <Storefront />
+      <section className="sec"><div className="wrap strip">
+        {stats.map(([n, l]) => <div className="box" key={l}><b data-to={n}>{n}</b><span>{l}</span></div>)}
+      </div></section>
       <section id="cara" className="sec"><div className="wrap">
         <h2>Cara belinya</h2>
         <div className="how">

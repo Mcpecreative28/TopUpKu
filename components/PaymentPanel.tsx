@@ -44,9 +44,10 @@ export default function PaymentPanel({ order, onReset }: { order: Order; onReset
     if (st === "PAID") { const t = setTimeout(() => setSt("PROCESSING"), 1200); return () => clearTimeout(t); }
     if (st === "PROCESSING") { const t = setTimeout(() => setSt("SUCCESS"), 1500); return () => clearTimeout(t); }
   }, [st]);
-  // sinkron status ke database (diabaikan server jika belum login / Supabase belum diatur)
+  // sinkron status ke database + kabari efek suara/konfeti (diabaikan server jika belum login)
   useEffect(() => {
     if (first.current) { first.current = false; return; }
+    window.dispatchEvent(new CustomEvent("tk:pay", { detail: st }));
     fetch("/api/order/status", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ invoice: order.invoice, status: st }) }).catch(() => {});
   }, [st, order.invoice]);
 
@@ -61,11 +62,9 @@ export default function PaymentPanel({ order, onReset }: { order: Order; onReset
         <p className="text-2xl font-bold">{order.invoice}</p>
         <span className={`border px-3 py-1 text-sm font-bold ${bad ? "bg-danger text-white" : st === "SUCCESS" ? "bg-success text-white" : "bg-surface2"}`}>{st === "EXPIRED" ? "KEDALUWARSA" : st === "FAILED" ? "GAGAL" : st}</span>
       </div>
-
       <ol className="grid grid-cols-4 gap-2 text-center text-xs font-bold">
         {steps.map((s, i) => <li key={s} className={`border py-2 ${!bad && i <= stepOf[st] ? "bg-accent text-onaccent" : "bg-bg text-muted"}`}>{s}</li>)}
       </ol>
-
       {st === "PENDING" && (
         <div className="space-y-4 border bg-bg p-4">
           <p className="font-bold">Bayar dalam <span className="text-2xl font-extrabold">{mm}:{ss}</span> via {order.method.name}</p>
@@ -80,7 +79,6 @@ export default function PaymentPanel({ order, onReset }: { order: Order; onReset
           {ins.kind === "app" && <p>Buka aplikasi <b>{ins.value}</b> dan konfirmasi pembayaran sebesar <b>{rp(order.total)}</b>. (Simulasi)</p>}
         </div>
       )}
-
       <dl className="space-y-1 border-t pt-4 text-sm">
         <div className="flex justify-between"><dt className="text-muted">Akun</dt><dd>{order.account}</dd></div>
         <div className="flex justify-between"><dt className="text-muted">Produk</dt><dd>{order.item}</dd></div>
@@ -89,7 +87,6 @@ export default function PaymentPanel({ order, onReset }: { order: Order; onReset
         <div className="flex justify-between"><dt className="text-muted">Biaya layanan</dt><dd>{order.fee === 0 ? "Gratis" : rp(order.fee)}</dd></div>
         <div className="flex items-end justify-between border-t pt-2"><dt className="font-bold">Total</dt><dd className="text-3xl font-extrabold">{rp(order.total)}</dd></div>
       </dl>
-
       {st === "PENDING" && (
         <div className="grid gap-3 sm:grid-cols-2">
           <button type="button" onClick={() => setSt("PAID")} className="border bg-success px-4 py-3 font-bold text-white">Simulasi berhasil</button>
